@@ -1,6 +1,6 @@
 package {
     name = "error_boundary"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K0068 K 异常边界转换 (基础库 / 错误与诊断)"
