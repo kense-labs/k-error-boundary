@@ -3,8 +3,13 @@
 建议导入名为 `error_boundary`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-catch_error(input, options) -> Result
-boundary_diagnostic(error) -> Diagnostic
+catch_error<Body>(limit, out) -> i64
+make_frame(code, message) -> Frame
+is_ok(rc) -> bool
+is_caught(rc) -> bool
+is_malformed(rc) -> bool
+is_limit_exceeded(rc) -> bool
+boundary_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

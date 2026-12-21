@@ -6,8 +6,9 @@ fn law(index: i64, expected: bool, actual: bool, post: bool) {
 import exception;
 fn main() {
     var k = 0;
+    var out: error_boundary::Frame[>..] = [];
     for depth in 5 { for budget in 6 { for prefix in 2 { for fault in 2 {
-        var out: error_boundary::Frame[>..] = []; if prefix == 1 { out.push(error_boundary::Frame { code: 88, message: "keep", .. }); }
+        out.clear(); if prefix == 1 { out.push(error_boundary::Frame { code: 88, message: "keep", .. }); }
         var calls = 0;
         fn run() {
             calls += 1; var a: error_boundary::Frame[>..] = [];
@@ -19,6 +20,6 @@ fn main() {
         let malformed = depth == 0 || fault == 1; let want = !malformed && depth + prefix <= budget;
         var ok = rc == (if malformed { 2 } else { 3 }) && out.len == prefix;
         if want { ok = out.len == prefix + depth && error_boundary::root_index(out, out.len - 1) == prefix && out[prefix].code == 1 && out[out.len - 1].line == depth - 1; }
-        law(k, want, rc == 1, ok && calls == 1); k += 1;
+        law(k, want, error_boundary::is_caught(rc), ok && calls == 1); k += 1;
     } } } }
 }

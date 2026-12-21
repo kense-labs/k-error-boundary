@@ -17,6 +17,13 @@ inline fn root_index(frames: const Frame[:], at: i64) -> i64 {
     return pos;
 }
 inline fn boundary_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "success"; } if rc == 1 { return "caught"; } if rc == 2 { return "malformed exception"; } return "frame limit"; }
+inline fn is_ok(rc: i64) -> bool { return rc == 0; }
+inline fn is_caught(rc: i64) -> bool { return rc == 1; }
+inline fn is_malformed(rc: i64) -> bool { return rc == 2; }
+inline fn is_limit_exceeded(rc: i64) -> bool { return rc == 3; }
+inline fn make_frame(code: i64, message: const u8[:]) -> Frame {
+    return Frame { code: code, message: message, .. };
+}
 // Receives exception::throw(copy(frames)). Existing diagnostics survive success and rejected payloads.
 inline fn catch_error<Body>(limit: i64, out: Frame[>..]&) -> i64 {
     if limit < 0 { return 3; } var status = 0;
